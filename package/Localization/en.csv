@@ -1,0 +1,57 @@
+﻿mod.name,"Tobacco, One Call"
+mod.description,"Buy a license from Wilde, then unlock the Tobacco Bureau (0316) and Counterfeit Dealer (1124) separately. Ten packs per carton; priority next-day delivery and native counter payment."
+supplier.official,Tobacco Bureau
+supplier.fake,Counterfeit Dealer
+license.name,Tobacco License
+license.subtitle,Required before unlocking either supplier
+license.description,"Grants a tobacco license and a neon sign on your counter. In a display case, the sign uses the native 75% candidate chance to attract tobacco shoppers, subject to the daily visitor quota. Duplicate signs do not stack. Unlock each supplier separately."
+license.bought,License acquired. Each supplier can now be unlocked separately.
+route.subtitle,Hemingway {0} supply · {1}
+kind.genuine,cigarettes
+kind.fake,counterfeit cigarettes
+route.description,"Unlock {0} independently. A business card appears on your counter and {1} is added to quick dial. {2} Ten packs per carton. Next-day delivery, payment on receipt. The other supplier is not included."
+price.official,Native Hemingway cigarettes: 640 credits per carton.
+price.fake,"Counterfeit Hemingway cartons start at 320 credits. Each 10 cartons actually purchased lowers future prices by 10, down to 200. Look for the different security pattern."
+route.bought,{0} is unlocked.
+phone.collision,Number {0} belongs to another contact. This mod has not overwritten it.
+card.name,{0} business card · {1}
+card.description,Order at {0}. Ten Hemingway packs per carton. {1} Next-day delivery; pay on receipt. Unlock this supplier at Wilde first.
+card.price.official,Genuine cigarettes: 640 credits per carton.
+card.price.fake,"Counterfeit cigarettes: from 320 credits per carton, falling to 200 with purchases."
+card.flavor,{0}\nPhone: {1}
+carton.name,Hemingway {0} {1}
+carton.opened,(opened)
+carton.sealed,(sealed carton · 10 packs)
+carton.description,Double-click to unseal and take out 10 packs of {0}. Cannot be resealed.
+pack.genuine,native Hemingway cigarettes
+pack.fake,counterfeit Hemingway cigarettes with a different security pattern
+carton.tooltip.open,Opened · packs can be removed
+carton.tooltip.sealed,Sealed · 10 Hemingway {0} packs per carton
+phone.closed,The ordering service is currently unavailable.
+phone.unlock,Unlock {0} at Wilde first.
+phone.pending,"You already have {0} cartons ({1} packs) pending at {2} credits each, total {3}. Receive that order first; payment is on delivery."
+phone.root,"This is {0}. Ten packs per carton, {1} credits each. {2} Choose a quantity. Delivery tomorrow; pay on receipt."
+phone.fake.note,"The security pattern differs from genuine packs. Every 10 cartons purchased lowers future prices by 10, down to 200."
+phone.choice,Order {0} carton(s) ({1} credits)
+phone.confirm,"{0} carton(s), {1} packs, total {2} credits. Confirm order?"
+confirm,Confirm order
+cancel,Cancel
+cancelled,Cancelled. No order was placed.
+order.unavailable,The shop is unavailable. No order was placed.
+order.quantity,Order quantity must be between 1 and 100 cartons.
+order.duplicate,An order is already pending. No duplicate was placed.
+order.price.changed,The price has changed. Confirm a new quote; no order was placed.
+order.schedule.failed,Delivery cannot be scheduled now. Retry while your shop is open.
+order.failed,Order failed. You were not charged. {0}
+order.success,"Ordered {0} cartons ({1} packs) at {2} credits each, total {3}. Delivery tomorrow; pay on receipt."
+pack.failed,Carton packing failed. You were not charged.
+courier.official,Tobacco Courier
+courier.fake,Counterfeit Dealer's Courier
+courier.complete,This order has already been received in full. No further payment is needed.
+courier.arrival,Your cigarettes are here: {0} cartons outstanding at {1} credits each. Select the cartons on the counter and pay using the native purchase controls. Large orders are restocked in batches.
+courier.done,"This batch is settled, thank you. Any unreceived cartons remain on your order."
+sign.name,Tobacco Neon Sign
+sign.description,Place in a display case to attract tobacco shoppers using the native 75% candidate chance and daily visitor quota. Duplicate signs do not stack. Inactive in storage or on the sales counter.
+buyer.name,Tobacco Shopper
+buyer.dialogue,I saw your tobacco sign. I'd like some Hemingway cigarettes. Packs or cartons are both fine; show me what you've got.
+type.tobacco,Tobacco

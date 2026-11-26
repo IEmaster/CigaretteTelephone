@@ -1,0 +1,57 @@
+﻿mod.name,烟草一键订货
+mod.description,王尔德处购买许可证后，分别开通国家烟草局0316与假烟贩子1124。每条10包，次日优先送货，原版柜台付款。
+supplier.official,国家烟草局
+supplier.fake,假烟贩子
+license.name,烟草许可证
+license.subtitle,烟草进货线路的前置许可
+license.description,获得烟草经营许可及一块烟草霓虹灯牌，发放到自家柜台。放入展示柜后按原版普通灯牌75%候选概率吸引买烟顾客，受每日客流名额限制，同类不叠加。两条订货线路需另行解锁。
+license.bought,烟草许可证已取得，可分别开通两条订货线路。
+route.subtitle,海明威{0}进货渠道 · {1}
+kind.genuine,香烟
+kind.fake,假烟
+route.description,独立开通{0}订货线路。解锁后名片放到自家柜台，电话加入{1}。{2}每条10包，次日送货、收货付款。不包含另一条线路。
+price.official,原版海明威香烟640/条。
+price.fake,海明威假烟320/条起，成功收货每10条后续降10，最低200/条；主要靠防伪花纹辨别。
+route.bought,{0}订货渠道已开通。
+phone.collision,{0}已被其他联系人占用，本模组未覆盖该联系人。
+card.name,{0}订货名片 · {1}
+card.description,订货电话：{0}。每条10包海明威{1}。次日送货，收货付款。需先在王尔德处解锁对应渠道。
+card.price.official,香烟，640/条
+card.price.fake,假烟，320/条起，累计进货优惠至200/条
+card.flavor,{0}\n电话：{1}
+carton.name,海明威{0}{1}
+carton.opened,（已拆封）
+carton.sealed,（整条·10包）
+carton.description,双击拆封，取出10包{0}。拆封后不可重新封装。
+pack.genuine,原版海明威香烟
+pack.fake,海明威假烟；防伪花纹与正品不同
+carton.tooltip.open,已拆封 · 可取出香烟
+carton.tooltip.sealed,未拆封 · 每条10包海明威{0}
+phone.closed,订货处暂未营业。
+phone.unlock,请先在王尔德处解锁“{0}”订货渠道。
+phone.pending,您已有{0}条待送订单，共{1}包，锁定单价{2}，合计{3}。请先收货，送货时付款。
+phone.root,这里是{0}。一条10包，每条{1}。{2}请选择条数；次日送货，收货付款。
+phone.fake.note,防伪花纹与正品不同。累计成功进货每10条，后续单价降10，最低200。
+phone.choice,订{0}条（{1}）
+phone.confirm,{0}条，共{1}包，总价{2}。确认订货吗？
+confirm,确认订货
+cancel,取消
+cancelled,好的，本次未下单。
+order.unavailable,店铺暂不可用，未下单。
+order.quantity,订货数量须为1至100条。
+order.duplicate,已有待送订单，本次未重复下单。
+order.price.changed,单价已有变化，请重新确认订货单，未下单。
+order.schedule.failed,当前无法安排送货，请回到店内营业时重试。
+order.failed,下单未成功，未扣款。{0}
+order.success,已订{0}条，共{1}包，锁定单价{2}，合计{3}。次日送货，收货付款。
+pack.failed,整条装箱失败，未扣款。
+courier.official,烟草送货员
+courier.fake,假烟贩子的送货员
+courier.complete,订单已经收齐，无需再次付款。
+courier.arrival,您订的香烟到了，待收{0}条，每条{1}。货放柜台，请选货后按原版交易付款；柜台放不下会分批补货。
+courier.done,本批交接结束，谢谢；未收货的部分仍按订单保留。
+sign.name,烟草霓虹灯牌
+sign.description,放入展示柜，按原版普通霓虹灯牌75%候选概率吸引买烟顾客，受每日客流名额限制。同类不叠加，放在仓库或销售柜台不生效。
+buyer.name,买烟的顾客
+buyer.dialogue,看见烟草灯牌进来的，想买些海明威。散包、整条都可以，拿来看看吧。
+type.tobacco,烟草

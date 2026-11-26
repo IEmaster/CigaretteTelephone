@@ -1,0 +1,61 @@
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using HarmonyLib;
+namespace CigaretteTelephone {
+ internal static class L {
+  internal const string ModId = "cigarette_telephone";
+  internal static string LanguageOverride = "Auto";
+  internal static string Resolve(string code, string choice) {
+   if (choice == "简体中文") return "zh";
+   if (choice == "繁體中文") return "zh-Hant";
+   if (choice == "English") return "en";
+   code = (code ?? "").Replace('_','-').ToLowerInvariant();
+   if (code == "tchinese" || code.StartsWith("zh-hant") || code == "zh-tw" || code == "zh-hk" || code == "zh-mo") return "zh-Hant";
+   if (code == "schinese" || code == "zh" || code.StartsWith("zh-hans") || code == "zh-cn" || code == "zh-sg") return "zh";
+   return "en";
+  }
+  internal static string Code { get { return Resolve(LocHelper.GetCurrentLocaleCode(), LanguageOverride); } }
+  internal static string Text(string key, params object[] args) {
+   string[] row;
+   if (!Rows.TryGetValue(key, out row)) throw new ArgumentException("Missing localization key: " + key);
+   string code = Code, value = row[code == "zh" ? 0 : code == "zh-Hant" ? 1 : 2];
+   return args == null || args.Length == 0 ? value : string.Format(CultureInfo.CurrentCulture, value, args);
+  }
+  internal static void Configure(ModManifest manifest, Action refresh = null) {
+#if !NATIVE_BOUNDARY
+   currentManifest = manifest; changed = refresh;
+   if (!configured) {
+    configured = true;
+    var language = ModConfig.For(ModId).Define("language", "Auto", "Language / 语言 / 語言",
+      () => "Language / 语言 / 語言", new[]{"Auto","简体中文","繁體中文","English"},
+      () => "Auto: follow game language / 跟随游戏 / 跟隨遊戲", false);
+    LanguageOverride = language.Value;
+    language.OnChanged += value => { LanguageOverride = value; Refresh(); };
+    UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += locale => Refresh();
+   }
+   Refresh();
+#endif
+  }
+#if !NATIVE_BOUNDARY
+  private static bool configured;
+  private static ModManifest currentManifest;
+  private static Action changed;
+  internal static void ApplyManifest(ModManifest manifest) {
+   if (manifest == null || manifest.ID != ModId) return;
+   manifest.Name = Text("mod.name"); manifest.Description = Text("mod.description");
+  }
+  private static void Refresh() { ApplyManifest(currentManifest); if (changed != null) changed(); }
+#endif
+  private static readonly Dictionary<string,string[]> Rows = new Dictionary<string,string[]> {
+ROWS
+  };
+ }
+#if !NATIVE_BOUNDARY
+ [HarmonyPatch(typeof(ModUIManager), "ShowMod")]
+ internal static class LocalizedModDescription {
+  [HarmonyPrefix] private static void Prefix(LoadedMod __0) { if (__0 != null) L.ApplyManifest(__0.Manifest); }
+ }
+#endif
+}

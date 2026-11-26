@@ -1,0 +1,15 @@
+﻿<ModManifest>
+  <ID>cigarette_telephone</ID>
+  <Name>烟草一键订货</Name>
+  <Author>IEmaster</Author>
+  <ModVersion>1.4.0</ModVersion>
+  <Description>王尔德科技树：烟草许可证1000，赠送2×2烟草霓虹灯牌；分别解锁国家烟草局1000（0316，640/条）与假烟贩子1000（1124，320/条起，最低200）。原版名片布局；次日送烟员优先到店，将每条10包的香烟放到柜台，通过原版交易购买。大订单分批补货，未收完部分保留。 正假整条包装采用海明威原版烟盒风格的独立贴图。</Description>
+  <GameVersions>
+    <Version>0.46D</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>CigaretteTelephone.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</ModManifest>

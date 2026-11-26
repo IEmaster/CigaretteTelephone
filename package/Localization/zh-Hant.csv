@@ -1,0 +1,57 @@
+﻿mod.name,菸草一鍵訂貨
+mod.description,於王爾德處購買許可證後，分別開通國家菸草局0316與假菸販子1124。每條10包，次日優先送貨，於原版櫃檯付款。
+supplier.official,國家菸草局
+supplier.fake,假菸販子
+license.name,菸草許可證
+license.subtitle,菸草進貨管道的前置許可
+license.description,取得菸草經營許可及一塊菸草霓虹燈牌，發放至自家櫃檯。放入展示櫃後，依原版普通燈牌75%候選機率吸引買菸顧客，受每日客流名額限制，同類不疊加。兩條訂貨管道須另行解鎖。
+license.bought,已取得菸草許可證，可分別開通兩條訂貨管道。
+route.subtitle,海明威{0}進貨管道 · {1}
+kind.genuine,香菸
+kind.fake,假菸
+route.description,獨立開通{0}訂貨管道。解鎖後名片放至自家櫃檯，電話加入{1}。{2}每條10包，次日送貨、收貨付款。不包含另一條管道。
+price.official,原版海明威香菸每條640。
+price.fake,海明威假菸每條320起，每成功收貨10條，後續單價降10，最低每條200；主要以防偽花紋辨別。
+route.bought,{0}訂貨管道已開通。
+phone.collision,{0}已被其他聯絡人使用，本模組未覆蓋該聯絡人。
+card.name,{0}訂貨名片 · {1}
+card.description,訂貨電話：{0}。每條10包海明威{1}。次日送貨，收貨付款。須先在王爾德處解鎖對應管道。
+card.price.official,香菸，每條640
+card.price.fake,假菸，每條320起，累計進貨優惠至每條200
+card.flavor,{0}\n電話：{1}
+carton.name,海明威{0}{1}
+carton.opened,（已拆封）
+carton.sealed,（整條·10包）
+carton.description,按兩下拆封，取出10包{0}。拆封後不可重新封裝。
+pack.genuine,原版海明威香菸
+pack.fake,海明威假菸；防偽花紋與正品不同
+carton.tooltip.open,已拆封 · 可取出香菸
+carton.tooltip.sealed,未拆封 · 每條10包海明威{0}
+phone.closed,訂貨處暫未營業。
+phone.unlock,請先在王爾德處解鎖「{0}」訂貨管道。
+phone.pending,您已有{0}條待送訂單，共{1}包，鎖定單價{2}，合計{3}。請先收貨，送貨時付款。
+phone.root,這裡是{0}。每條10包，單價{1}。{2}請選擇條數；次日送貨，收貨付款。
+phone.fake.note,防偽花紋與正品不同。每成功進貨10條，後續單價降10，最低200。
+phone.choice,訂{0}條（{1}）
+phone.confirm,{0}條，共{1}包，總價{2}。確認訂貨嗎？
+confirm,確認訂貨
+cancel,取消
+cancelled,好的，本次未下單。
+order.unavailable,店鋪暫時無法使用，未下單。
+order.quantity,訂貨數量須為1至100條。
+order.duplicate,已有待送訂單，本次未重複下單。
+order.price.changed,單價已有變動，請重新確認訂單，未下單。
+order.schedule.failed,目前無法安排送貨，請回店內營業時再試。
+order.failed,下單未成功，未扣款。{0}
+order.success,已訂{0}條，共{1}包，鎖定單價{2}，合計{3}。次日送貨，收貨付款。
+pack.failed,整條裝箱失敗，未扣款。
+courier.official,菸草送貨員
+courier.fake,假菸販子的送貨員
+courier.complete,訂單已全數收齊，無需再次付款。
+courier.arrival,您訂的香菸到了，待收{0}條，每條{1}。貨放在櫃檯，請選貨後依原版交易付款；櫃檯放不下會分批補貨。
+courier.done,本批交接結束，謝謝；未收貨的部分仍依訂單保留。
+sign.name,菸草霓虹燈牌
+sign.description,放入展示櫃，依原版普通霓虹燈牌75%候選機率吸引買菸顧客，受每日客流名額限制。同類不疊加，放在倉庫或銷售櫃檯不生效。
+buyer.name,買菸的顧客
+buyer.dialogue,看到菸草燈牌進來的，想買些海明威。單包、整條都可以，拿來看看吧。
+type.tobacco,菸草
