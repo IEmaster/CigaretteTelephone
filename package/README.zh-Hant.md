@@ -1,4 +1,6 @@
-﻿菸草一鍵訂貨
+[Steam 創意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3846377586) · [GitHub](https://github.com/IEmaster/CigaretteTelephone) · [最新下載](https://github.com/IEmaster/CigaretteTelephone/releases/latest)
+
+菸草一鍵訂貨
 於王爾德處解鎖管道，電話訂貨，次日透過原版櫃檯交易收貨付款。
 
 從哪裡開始？

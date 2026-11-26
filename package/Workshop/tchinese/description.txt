@@ -29,3 +29,7 @@
 支援簡體中文、繁體中文與英文，預設跟隨遊戲。可於遊戲模組選單中的本模組設定，將Language選為「繁體中文」，立即生效並更新現有模組物品文字。其他語言回退至英文，封面採中英雙語。
 
 保留既有模組與物品ID、每份存檔的訂單。屬於本模組的舊9999聯絡人會遷移至0316，不覆蓋其他聯絡人。無需AI、網路權限或配套模組。適用目前0.46D／VERSION 100-Rev13 API。
+
+[h2]專案連結[/h2]
+[url=https://github.com/IEmaster/CigaretteTelephone]GitHub 原始碼與說明[/url]
+[url=https://github.com/IEmaster/CigaretteTelephone/releases/latest]GitHub 最新下載套件[/url]

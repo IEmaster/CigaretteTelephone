@@ -1,4 +1,6 @@
-﻿Tobacco, One Call
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846377586) · [GitHub](https://github.com/IEmaster/CigaretteTelephone) · [Latest download](https://github.com/IEmaster/CigaretteTelephone/releases/latest)
+
+Tobacco, One Call
 Unlock suppliers at Wilde, place a phone order, then receive it through the native counter trade the next day.
 
 Getting started

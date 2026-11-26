@@ -1,6 +1,6 @@
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md)
 
-[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3846377586) · [GitHub Releases](https://github.com/IEmaster/CigaretteTelephone/releases)
+[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3846377586) · [GitHub](https://github.com/IEmaster/CigaretteTelephone) · [最新下载](https://github.com/IEmaster/CigaretteTelephone/releases/latest)
 
 ![cover](docs/cover.png)
 

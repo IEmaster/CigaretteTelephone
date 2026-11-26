@@ -1,4 +1,6 @@
-﻿# 烟草一键订货 1.4.0
+[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3846377586) · [GitHub](https://github.com/IEmaster/CigaretteTelephone) · [最新下载](https://github.com/IEmaster/CigaretteTelephone/releases/latest)
+
+# 烟草一键订货 1.4.0
 
 在王尔德的“烟草一键订货”科技树中，先购买烟草许可证，再分别开通两家供应商。费用沿用原版信用点、王尔德好感抵扣及难度规则。
 
