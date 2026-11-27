@@ -1,4 +1,4 @@
-[Steam 創意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3846377586) · [GitHub](https://github.com/IEmaster/CigaretteTelephone) · [最新下載](https://github.com/IEmaster/CigaretteTelephone/releases/latest)
+﻿[Steam 創意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3846377586) · [GitHub](https://github.com/IEmaster/CigaretteTelephone) · [最新下載](https://github.com/IEmaster/CigaretteTelephone/releases/latest)
 
 菸草一鍵訂貨
 於王爾德處解鎖管道，電話訂貨，次日透過原版櫃檯交易收貨付款。
@@ -31,3 +31,9 @@
 支援簡體中文、繁體中文與英文，預設跟隨遊戲。可於遊戲模組選單中的本模組設定，將Language選為「繁體中文」，立即生效並更新現有模組物品文字。其他語言回退至英文，封面採中英雙語。
 
 保留既有模組與物品ID、每份存檔的訂單。屬於本模組的舊9999聯絡人會遷移至0316，不覆蓋其他聯絡人。無需AI、網路權限或配套模組。適用目前0.46D／VERSION 100-Rev13 API。
+
+## 封面與圖庫
+
+主封面採用16:9橫版；原正方形封面保留於工坊附加圖片。僅更新宣傳圖，遊戲功能版本不變。
+
+[Original square artwork](https://raw.githubusercontent.com/IEmaster/CigaretteTelephone/main/docs/cover.png)

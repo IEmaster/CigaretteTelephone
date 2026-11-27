@@ -1,4 +1,4 @@
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846377586) · [GitHub](https://github.com/IEmaster/CigaretteTelephone) · [Latest download](https://github.com/IEmaster/CigaretteTelephone/releases/latest)
+﻿[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846377586) · [GitHub](https://github.com/IEmaster/CigaretteTelephone) · [Latest download](https://github.com/IEmaster/CigaretteTelephone/releases/latest)
 
 Tobacco, One Call
 Unlock suppliers at Wilde, place a phone order, then receive it through the native counter trade the next day.
@@ -31,3 +31,9 @@ Languages and saves
 Simplified Chinese, Traditional Chinese and English. Language defaults to the game; choose a language explicitly in this mod's settings in the game Modding menu. Changes apply immediately and update existing mod items. Other languages fall back to English. The Workshop cover is Chinese/English bilingual.
 
 Stable mod/item IDs and per-save orders are preserved. Existing 9999 contacts belonging to this mod migrate to 0316. Unrelated contacts are not overwritten. No AI, network permission or companion mod is required. Built for the current 0.46D / VERSION 100-Rev13 API.
+
+## Cover and gallery
+
+The main cover is 16:9 landscape. The original square artwork remains in the Workshop gallery. Artwork-only update; gameplay version unchanged.
+
+[Original square artwork](https://raw.githubusercontent.com/IEmaster/CigaretteTelephone/main/docs/cover.png)
