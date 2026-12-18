@@ -16,7 +16,7 @@ namespace CigaretteTelephone {
    if (code == "schinese" || code == "zh" || code.StartsWith("zh-hans") || code == "zh-cn" || code == "zh-sg") return "zh";
    return "en";
   }
-  internal static string Code { get { return Resolve(LocHelper.GetCurrentLocaleCode(), LanguageOverride); } }
+  internal static string Code { get { return Resolve(GameLanguage.Code, LanguageOverride); } }
   internal static string Text(string key, params object[] args) {
    string[] row;
    if (!Rows.TryGetValue(key, out row)) throw new ArgumentException("Missing localization key: " + key);
@@ -32,14 +32,18 @@ namespace CigaretteTelephone {
       () => "Language / 语言 / 語言", new[]{"Auto","简体中文","繁體中文","English"},
       () => "Auto: follow game language / 跟随游戏 / 跟隨遊戲", false);
     LanguageOverride = language.Value;
-    language.OnChanged += value => { LanguageOverride = value; Refresh(); };
-    UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += locale => Refresh();
+    language.OnChanged += value => {
+     LanguageOverride = value;
+     if (enabled) { FollowLanguage(); Refresh(); }
+    };
    }
-   Refresh();
+   // Init runs before the game has finished loading its localization tables.
+   ApplyManifest(currentManifest);
 #endif
   }
 #if !NATIVE_BOUNDARY
-  private static bool configured;
+  private static bool configured, enabled;
+  private static void FollowLanguage() { GameLanguage.Follow(LanguageOverride == "Auto", Refresh); }
   private static ModManifest currentManifest;
   private static Action changed;
   internal static void ApplyManifest(ModManifest manifest) {
@@ -48,6 +52,19 @@ namespace CigaretteTelephone {
   }
   private static void Refresh() { ApplyManifest(currentManifest); if (changed != null) changed(); }
 #endif
+  internal static void Enable() {
+#if !NATIVE_BOUNDARY
+   enabled = true;
+   ApplyManifest(currentManifest);
+   FollowLanguage();
+#endif
+  }
+  internal static void Disable() {
+#if !NATIVE_BOUNDARY
+   enabled = false;
+   GameLanguage.Stop();
+#endif
+  }
   private static readonly Dictionary<string,string[]> Rows = new Dictionary<string,string[]> {
 ROWS
   };

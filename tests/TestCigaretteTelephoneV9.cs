@@ -9,7 +9,7 @@ namespace HarmonyLib {
  public class HarmonyFinalizer:Attribute {} public class HarmonyPrefix:Attribute {}public class HarmonyPostfix:Attribute {}
 }
 namespace UnityEngine { public struct Vector2{public float x,y;public Vector2(float a,float b){x=a;y=b;}} public static class Input{public static Vector2 mousePosition=new Vector2(400,300);} public static class Debug { public static void LogWarning(object o){} } }
-public static class LocHelper{public static string Locale="zh";public static string GetCurrentLocaleCode(){return Locale;}}
+public static class GameLanguage{public static string Code="zh";}
 public interface IMod { void Init(ModManifest m); void OnEnable(); void OnDisable(); }
 public class ModManifest { public string ID; } public class LoadedMod { public ModManifest Manifest; public Dictionary<string,object> Sprites=new Dictionary<string,object>(); }
 public static class ModHook {

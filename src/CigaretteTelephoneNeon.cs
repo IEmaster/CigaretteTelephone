@@ -21,17 +21,19 @@ namespace CigaretteTelephone
                 RefreshSign(sign);
                 sign.onLoaded += RefreshSign;
                 sign.unitValue = native.unitValue;
-                sign.name = L.Text("sign.name");
-                sign.shortDescription = L.Text("sign.description");
                 sign.EnableTag("IMPORTANT_TAG", false);
                 ShowcaseHelper.InitShowcaseSpecialItem(sign, TypeId);
                 return sign;
             } catch { if (sign != null) sign.Destroy(); throw; }
             finally { native.Destroy(); }
         }
-        internal static void RefreshSign(GameItem sign)
+        internal static void RefreshSignText(GameItem sign)
         {
             sign.name = L.Text("sign.name"); sign.shortDescription = L.Text("sign.description");
+        }
+        internal static void RefreshSign(GameItem sign)
+        {
+            RefreshSignText(sign);
             sign.SetSpriteAndShapeFromMod(Shop.Id, "tobacco_sign");
             sign.SetShape(new GridShapeBuilder(2, 2).SetDataFill(1).Build());
         }

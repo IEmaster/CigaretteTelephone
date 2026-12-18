@@ -20,6 +20,8 @@ namespace CigaretteTelephone
             };
             ModHook.OnNewGameStarted += scenario => Shop.Loaded();
             ModHook.OnGameLoadedLate += Shop.Loaded;
+            ModHook.OnGameLoadedInit += Shop.BeginLoading;
+            ModHook.OnGameLoadedLate += Shop.EndLoading;
             ModHook.OnGameLoadedInit += NativeTobaccoCards.Dispose;
             ModHook.OnShutterOpenedLate += Shop.Loaded;
             ModHook.OnWakingUpLate += Shop.RecoverDelivery;
@@ -34,11 +36,13 @@ namespace CigaretteTelephone
         public void OnEnable()
         {
             Shop.Enabled = true;
+            L.Enable();
             if (Shop.AssetsReady && Shop.ItemsReady && PlayerStore.IsInstanceExist() && EmporiumEntry.Instance != null) Shop.Loaded();
             else Shop.RegisterUpgrade();
         }
         public void OnDisable()
         {
+            L.Disable();
             TobaccoDelivery.Suspend();
             Shop.Enabled = false;
             NativeTobaccoCards.Dispose();
@@ -189,19 +193,34 @@ namespace CigaretteTelephone
             if (!Enabled || !PlayerStore.IsInstanceExist()) return;
             TobaccoDelivery.RecoverSchedule();
         }
+        private static bool loading, refreshPending;
+        internal static void BeginLoading() { loading = true; }
+        internal static void EndLoading()
+        {
+            loading = false;
+            if (!refreshPending) return;
+            refreshPending = false;
+            RefreshLocalizedItems();
+        }
         internal static void RefreshLocalizedItems()
         {
+            if (!Enabled) return;
+            if (loading) { refreshPending = true; return; }
             NativeTobaccoCards.RefreshLanguage();
             if (!PlayerStore.IsInstanceExist() || EmporiumEntry.Instance == null) return;
             var items = new HashSet<GameItem>(PlayerStore.Instance.FindAllItem(true));
             foreach (var item in EmporiumEntry.Instance.GetAllNonOwnedItem()) items.Add(item);
             foreach (var item in items) {
+                if (item == null) continue;
                 if (item.identifier == CardId || item.identifier == FakeCardId) RefreshCard(item, item.identifier == FakeCardId);
-                else if (item.identifier == CartonId || item.identifier == FakeCartonId) RefreshCarton(item);
-                else if (item.identifier == TobaccoNeon.SignId) TobaccoNeon.RefreshSign(item);
+                else if (item.identifier == CartonId || item.identifier == FakeCartonId) RefreshCartonText(item);
+                else if (item.identifier == TobaccoNeon.SignId) TobaccoNeon.RefreshSignText(item);
             }
-            foreach (bool fake in new[] { false, true }) if (IsUnlocked(fake)) {
-                try { EnsureContact(fake); } catch (Exception error) { Debug.LogWarning("[Tobacco] " + error.Message); }
+            foreach (bool fake in new[] { false, true }) {
+                StorePhoneClient contact;
+                if (PlayerStore.Instance.PhoneClientDict.TryGetValue(fake ? FakeNumber : Number, out contact) &&
+                    contact != null && contact.dialogFuncId == (fake ? FakeDialogId : DialogId))
+                    contact.displayName = Supplier(fake);
             }
         }
         internal static GameItem Card(bool fake = false)
@@ -254,11 +273,16 @@ namespace CigaretteTelephone
                 carton.SetSpriteAndShapeFromMod(Id, carton.identifier == FakeCartonId ? "tobacco_carton_fake" : "tobacco_carton");
             carton.SetShape(new GridShapeBuilder(4, 2).SetDataFill(1).Build());
         }
-        internal static void RefreshCarton(GameItem carton)
+        internal static void RefreshCartonText(GameItem carton)
         {
             bool fake = carton.identifier == FakeCartonId, opened = !carton.GetTagReadonly("LOCK_STATUS").GetBool();
             carton.name = L.Text("carton.name", L.Text(fake ? "kind.fake" : "kind.genuine"), L.Text(opened ? "carton.opened" : "carton.sealed"));
             carton.shortDescription = L.Text("carton.description", L.Text(fake ? "pack.fake" : "pack.genuine"));
+        }
+        internal static void RefreshCarton(GameItem carton)
+        {
+            RefreshCartonText(carton);
+            bool opened = !carton.GetTagReadonly("LOCK_STATUS").GetBool();
             carton.contentWindow.isLocked = !opened; long total = 0;
             foreach (var item in GraphUtils.FindAllChildrenType<GameItem>(carton, null, null)) total += item.unitValue * item.unitCount;
             carton.unitValue = total;

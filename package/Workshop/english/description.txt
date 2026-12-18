@@ -1,6 +1,9 @@
 [h1]Tobacco, One Call[/h1]
 [b]Unlock suppliers at Wilde, place a phone order, then receive it through the native counter trade the next day.[/b]
 
+[b]1.4.1 · Updated for game version 1.0.1.5[/b]
+The mod no longer waits for Unity to load the language at startup. Auto updates the text once the game's language is ready. Manual language choices work independently. Existing saves keep your unlocks, items and pending orders.
+
 [h2]Getting started[/h2]
 Subscribe, enable and restart when prompted. Open the Tobacco, One Call tab at Wilde. Buy the Tobacco License, then unlock each supplier separately. The license and each route have a base cost of 1,000 credits; native difficulty and Wilde favor deductions apply.
 [list]
@@ -28,8 +31,9 @@ Place the sign in a display case. It uses the ordinary native sign's 75% candida
 [h2]Languages and saves[/h2]
 Simplified Chinese, Traditional Chinese and English. Language defaults to the game; choose a language explicitly in this mod's settings in the game Modding menu. Changes apply immediately and update existing mod items. Other languages fall back to English. The Workshop cover is Chinese/English bilingual.
 
-Stable mod/item IDs and per-save orders are preserved. Existing 9999 contacts belonging to this mod migrate to 0316. Unrelated contacts are not overwritten. No AI, network permission or companion mod is required. Built for the current 0.46D / VERSION 100-Rev13 API.
+Stable mod/item IDs and per-save orders are preserved. Existing 9999 contacts belonging to this mod migrate to 0316. Unrelated contacts are not overwritten. No AI, network permission or companion mod is required.
 
 [h2]Project links[/h2]
 [url=https://github.com/IEmaster/CigaretteTelephone]GitHub source and documentation[/url]
 [url=https://github.com/IEmaster/CigaretteTelephone/releases/latest]Latest GitHub download[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3846377586]Steam Workshop[/url]

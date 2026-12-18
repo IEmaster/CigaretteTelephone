@@ -1,5 +1,5 @@
 ﻿mod.name,"Tobacco, One Call"
-mod.description,"Buy a license from Wilde, then unlock the Tobacco Bureau (0316) and Counterfeit Dealer (1124) separately. Ten packs per carton; priority next-day delivery and native counter payment."
+mod.description,"Buy a license from Wilde, then unlock the Tobacco Bureau (0316) and Counterfeit Dealer (1124) separately. Ten packs per carton; priority next-day delivery and native counter payment. (1.0.1.5)"
 supplier.official,Tobacco Bureau
 supplier.fake,Counterfeit Dealer
 license.name,Tobacco License

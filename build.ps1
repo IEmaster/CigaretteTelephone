@@ -21,12 +21,17 @@ $previousGamePath=$env:PROBABLY_STOLEN_PATH
 try {
  $env:PROBABLY_STOLEN_PATH=$GamePath
  New-Item -ItemType Directory -Path artifacts,dist -Force | Out-Null
- $references=@('Assembly-CSharp','Assembly-CSharp-firstpass','UnityEngine.CoreModule','UnityEngine.InputLegacyModule','UnityEngine.AudioModule','UnityEngine.IMGUIModule','UnityEngine.UIModule','UnityEngine.UI','UnityEngine.TextRenderingModule','Unity.TextMeshPro','Unity.Localization','0Harmony','Newtonsoft.Json','netstandard') | ForEach-Object { '/r:'+(Join-Path $managed ($_+'.dll')) }
+ $references=@('Assembly-CSharp','Assembly-CSharp-firstpass','UnityEngine.CoreModule','UnityEngine.InputLegacyModule','UnityEngine.AudioModule','UnityEngine.IMGUIModule','UnityEngine.UIModule','UnityEngine.UI','UnityEngine.TextRenderingModule','Unity.TextMeshPro','Unity.Localization','Unity.ResourceManager','0Harmony','Newtonsoft.Json','netstandard') | ForEach-Object { '/r:'+(Join-Path $managed ($_+'.dll')) }
  $sources=@(Get-ChildItem src -Filter '*.cs' -File | ForEach-Object FullName)
  & $CompilerPath /nologo /target:library /optimize+ /out:package/CigaretteTelephone.dll @references @sources
  if($LASTEXITCODE){throw 'Compilation failed'}
  & ./tools/scan.ps1 -GamePath $GamePath > artifacts/native-scan.txt
  if($Tests){
+  & $CompilerPath /nologo /target:exe /out:artifacts/language-tests.exe src/GameLanguage.cs src/CigaretteTelephoneLocalization.cs tests/TestLanguageStartup.cs
+  if($LASTEXITCODE){throw 'Language test compilation failed'}
+  & ./artifacts/language-tests.exe > artifacts/language-tests.txt
+  if($LASTEXITCODE){throw 'Language startup tests failed'}
+  Get-Content artifacts/language-tests.txt -Tail 1
   & $CompilerPath /nologo /target:exe /define:NATIVE_BOUNDARY /out:artifacts/delivery-tests.exe src/CigaretteTelephone.cs src/CigaretteTelephoneNeon.cs src/CigaretteTelephoneDelivery.cs src/CigaretteTelephoneLocalization.cs tests/TestCigaretteTelephoneV9.cs tests/TestTobaccoCounterDeliveryV9.cs
   if($LASTEXITCODE){throw 'Delivery test compilation failed'}
   & ./artifacts/delivery-tests.exe > artifacts/delivery-tests.txt
@@ -39,7 +44,7 @@ try {
   Get-Content artifacts/delivery-tests.txt,artifacts/card-tests.txt,artifacts/native-contract-tests.txt | Select-String '^TOTAL'
 
  }
- [xml]$manifest=Get-Content package/manifest.xml -Raw
+ [xml]$manifest=Get-Content package/manifest.xml -Raw -Encoding UTF8
  $zip=Join-Path $root ('dist/CigaretteTelephone-'+$manifest.ModManifest.ModVersion+'.zip')
  Compress-Archive -Path package/* -DestinationPath $zip -Force
  Write-Output ('Built '+$zip)

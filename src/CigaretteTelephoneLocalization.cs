@@ -16,7 +16,7 @@ namespace CigaretteTelephone {
    if (code == "schinese" || code == "zh" || code.StartsWith("zh-hans") || code == "zh-cn" || code == "zh-sg") return "zh";
    return "en";
   }
-  internal static string Code { get { return Resolve(LocHelper.GetCurrentLocaleCode(), LanguageOverride); } }
+  internal static string Code { get { return Resolve(GameLanguage.Code, LanguageOverride); } }
   internal static string Text(string key, params object[] args) {
    string[] row;
    if (!Rows.TryGetValue(key, out row)) throw new ArgumentException("Missing localization key: " + key);
@@ -32,14 +32,18 @@ namespace CigaretteTelephone {
       () => "Language / 语言 / 語言", new[]{"Auto","简体中文","繁體中文","English"},
       () => "Auto: follow game language / 跟随游戏 / 跟隨遊戲", false);
     LanguageOverride = language.Value;
-    language.OnChanged += value => { LanguageOverride = value; Refresh(); };
-    UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += locale => Refresh();
+    language.OnChanged += value => {
+     LanguageOverride = value;
+     if (enabled) { FollowLanguage(); Refresh(); }
+    };
    }
-   Refresh();
+   // Init runs before the game has finished loading its localization tables.
+   ApplyManifest(currentManifest);
 #endif
   }
 #if !NATIVE_BOUNDARY
-  private static bool configured;
+  private static bool configured, enabled;
+  private static void FollowLanguage() { GameLanguage.Follow(LanguageOverride == "Auto", Refresh); }
   private static ModManifest currentManifest;
   private static Action changed;
   internal static void ApplyManifest(ModManifest manifest) {
@@ -48,9 +52,22 @@ namespace CigaretteTelephone {
   }
   private static void Refresh() { ApplyManifest(currentManifest); if (changed != null) changed(); }
 #endif
+  internal static void Enable() {
+#if !NATIVE_BOUNDARY
+   enabled = true;
+   ApplyManifest(currentManifest);
+   FollowLanguage();
+#endif
+  }
+  internal static void Disable() {
+#if !NATIVE_BOUNDARY
+   enabled = false;
+   GameLanguage.Stop();
+#endif
+  }
   private static readonly Dictionary<string,string[]> Rows = new Dictionary<string,string[]> {
    { "mod.name", new[]{"烟草一键订货", "菸草一鍵訂貨", "Tobacco, One Call"} },
-   { "mod.description", new[]{"王尔德处购买许可证后，分别开通国家烟草局0316与假烟贩子1124。每条10包，次日优先送货，原版柜台付款。", "於王爾德處購買許可證後，分別開通國家菸草局0316與假菸販子1124。每條10包，次日優先送貨，於原版櫃檯付款。", "Buy a license from Wilde, then unlock the Tobacco Bureau (0316) and Counterfeit Dealer (1124) separately. Ten packs per carton; priority next-day delivery and native counter payment."} },
+   { "mod.description", new[]{"王尔德处购买许可证后，分别开通国家烟草局0316与假烟贩子1124。每条10包，次日优先送货，原版柜台付款。 (1.0.1.5)", "於王爾德處購買許可證後，分別開通國家菸草局0316與假菸販子1124。每條10包，次日優先送貨，於原版櫃檯付款。 (1.0.1.5)", "Buy a license from Wilde, then unlock the Tobacco Bureau (0316) and Counterfeit Dealer (1124) separately. Ten packs per carton; priority next-day delivery and native counter payment. (1.0.1.5)"} },
    { "supplier.official", new[]{"国家烟草局", "國家菸草局", "Tobacco Bureau"} },
    { "supplier.fake", new[]{"假烟贩子", "假菸販子", "Counterfeit Dealer"} },
    { "license.name", new[]{"烟草许可证", "菸草許可證", "Tobacco License"} },

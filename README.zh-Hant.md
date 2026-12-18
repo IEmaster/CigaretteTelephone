@@ -4,9 +4,12 @@
 
 ![cover](docs/cover-landscape.png)
 
-# 菸草一鍵訂貨 1.4.0
+# 菸草一鍵訂貨 1.4.1
 
-菸草一鍵訂貨
+**支援遊戲 1.0.1.5**
+
+模組啟動時不再同步讀取 Unity 的語言設定。選擇「跟隨遊戲」時，會等遊戲載入語言資源後再更新文字。手動指定的語言可獨立生效。既有存檔中的解鎖項目、物品及待送訂單都會保留。
+
 於王爾德處解鎖管道，電話訂貨，次日透過原版櫃檯交易收貨付款。
 
 從哪裡開始？
@@ -27,7 +30,6 @@
 - 未付款的整條不能拆封。購買後按兩下拆封取出單包，不可重新裝填或密封。
 - 包裝視窗沿用原版定位：初次於點擊位置附近開啟，拖曳後記住該物品的位置。位置、封口狀態與剩餘內容物隨存檔保存。
 
-
 假菸與霓虹燈牌
 假菸沿用原版海明威物品、隱藏真假屬性與鑑定機制，主要靠防偽花紋辨別。優惠只累計實際付款取得的條數，不計尚未成交的訂單或擺貨。
 
@@ -36,26 +38,26 @@
 語言與存檔
 支援簡體中文、繁體中文與英文，預設跟隨遊戲。可於遊戲模組選單中的本模組設定，將Language選為「繁體中文」，立即生效並更新現有模組物品文字。其他語言回退至英文，封面採中英雙語。
 
-保留既有模組與物品ID、每份存檔的訂單。屬於本模組的舊9999聯絡人會遷移至0316，不覆蓋其他聯絡人。無需AI、網路權限或配套模組。適用目前0.46D／VERSION 100-Rev13 API。
+保留既有模組與物品ID、每份存檔的訂單。屬於本模組的舊9999聯絡人會遷移至0316，不覆蓋其他聯絡人。無需AI、網路權限或配套模組。
 
-## GitHub 手动安装 / 手動安裝
+## GitHub 手動安裝
 
-从 Releases 下载 ZIP，将内容解压至 `Probably Stolen/Mods/CigaretteTelephone/`，确保 `manifest.xml` 与 DLL 直接位于该目录。游戏内启用并按提示重启。工坊订阅和手动安装选一种即可。
+從 Releases 下載 ZIP，將內容解壓縮至 `Probably Stolen/Mods/CigaretteTelephone/`，確保 `manifest.xml` 和 DLL 直接放在該目錄中。在遊戲內啟用模組，依提示重新啟動。工坊訂閱和手動安裝擇一即可。
 
-## 构建与测试 / 建置與測試
+## 建置與測試
 
-需要 Windows、PowerShell、Visual Studio Build Tools 的 C# 编译器及自己的游戏安装。游戏、Unity 和 Harmony 程序集从游戏目录引用，不随仓库分发。
+需要 Windows、PowerShell、Visual Studio Build Tools 的 C# 編譯器與已安裝的遊戲。建置時會從遊戲目錄參照遊戲、Unity 與 Harmony 組件，這些組件不隨專案散布。
 
 ```powershell
 .\build.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Probably Stolen" -Tests
 ```
 
-可以用 `-CompilerPath` 指定编译器。构建脚本输出到 `package/`，执行原生权限扫描与代码模拟测试，并生成 `dist/CigaretteTelephone-1.4.0.zip`。测试不控制游戏窗口。
+可使用 `-CompilerPath` 指定編譯器。建置指令碼會將檔案輸出至 `package/`，執行原生權限掃描與程式模擬測試，然後產生 `dist/CigaretteTelephone-1.4.1.zip`。測試不會控制遊戲視窗。
 
-`src/` 为源码，`tests/` 为测试，`package/` 为安装内容。编辑 `localization/strings.json` 后，运行 `python tools/generate-localization.py` 再重新构建。请保留模组及物品ID，以兼容已有存档。
+`src/` 為原始碼，`tests/` 為測試，`package/` 為安裝內容。編輯 `localization/strings.json` 後，執行 `python tools/generate-localization.py` 再重新建置。請保留模組及物品 ID，以相容於既有存檔。
 
 ## 封面與圖庫
 
-主封面採用16:9橫版；原正方形封面保留於工坊附加圖片。僅更新宣傳圖，遊戲功能版本不變。
+主封面採用16:9橫版；原正方形封面保留於工坊附加圖片。
 
 [Original square artwork](https://raw.githubusercontent.com/IEmaster/CigaretteTelephone/main/docs/cover.png)

@@ -4,9 +4,12 @@
 
 ![cover](docs/cover-landscape.png)
 
-# Tobacco, One Call 1.4.0
+# Tobacco, One Call 1.4.1
 
-Tobacco, One Call
+**Updated for game version 1.0.1.5**
+
+The mod no longer waits for Unity to load the language at startup. Auto updates the text once the game's language is ready. Manual language choices work independently. Existing saves keep your unlocks, items and pending orders.
+
 Unlock suppliers at Wilde, place a phone order, then receive it through the native counter trade the next day.
 
 Getting started
@@ -27,7 +30,6 @@ Ordering and delivery
 - Unpaid cartons cannot be opened. Double-click a purchased carton to unseal it and remove individual packs. It cannot be refilled or resealed.
 - Carton windows use native positioning: first opened near the click, then restored to the item's remembered position. Positions, seal state and remaining contents survive saving/loading.
 
-
 Counterfeit packs and the neon sign
 Counterfeit packs use the native Hemingway item and saved authenticity/inspection mechanics. Their security pattern differs from genuine packs. The discounted price depends on cartons actually paid for, not simply ordered or placed on the counter.
 
@@ -36,7 +38,7 @@ Place the sign in a display case. It uses the ordinary native sign's 75% candida
 Languages and saves
 Simplified Chinese, Traditional Chinese and English. Language defaults to the game; choose a language explicitly in this mod's settings in the game Modding menu. Changes apply immediately and update existing mod items. Other languages fall back to English. The Workshop cover is Chinese/English bilingual.
 
-Stable mod/item IDs and per-save orders are preserved. Existing 9999 contacts belonging to this mod migrate to 0316. Unrelated contacts are not overwritten. No AI, network permission or companion mod is required. Built for the current 0.46D / VERSION 100-Rev13 API.
+Stable mod/item IDs and per-save orders are preserved. Existing 9999 contacts belonging to this mod migrate to 0316. Unrelated contacts are not overwritten. No AI, network permission or companion mod is required.
 
 ## Installation from GitHub
 
@@ -50,7 +52,7 @@ Requires Windows, PowerShell, Visual Studio Build Tools with the C# compiler, an
 .\build.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Probably Stolen" -Tests
 ```
 
-You may pass `-CompilerPath` explicitly. The script builds `package/`, runs the native permission scanner and optional boundary simulations, then creates `dist/CigaretteTelephone-1.4.0.zip`. The tests do not automate the game UI.
+You may pass `-CompilerPath` explicitly. The script builds `package/`, runs the native permission scanner and optional boundary simulations, then creates `dist/CigaretteTelephone-1.4.1.zip`. The tests do not automate the game UI.
 
 ## Layout and translations
 
@@ -63,6 +65,6 @@ After editing translations, run `python tools/generate-localization.py`, then re
 
 ## Cover and gallery
 
-The main cover is 16:9 landscape. The original square artwork remains in the Workshop gallery. Artwork-only update; gameplay version unchanged.
+The main cover is 16:9 landscape. The original square artwork remains in the Workshop gallery.
 
 [Original square artwork](https://raw.githubusercontent.com/IEmaster/CigaretteTelephone/main/docs/cover.png)

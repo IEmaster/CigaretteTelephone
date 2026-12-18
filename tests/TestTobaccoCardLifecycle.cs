@@ -38,7 +38,7 @@ namespace TMPro {public class TextMeshProUGUI:UnityEngine.MonoBehaviour{public s
 namespace UnityEngine.Localization.Components{public class LocalizeStringEvent:UnityEngine.MonoBehaviour{}}
 namespace UnityEngine.UI {public class Button:UnityEngine.MonoBehaviour{public class ButtonClickedEvent{public Action action;public void AddListener(Action a){action+=a;}public void Invoke(){action?.Invoke();}}public ButtonClickedEvent onClick=new ButtonClickedEvent();}}
 public class ModManifest{}
-public static class LocHelper{public static string Locale="zh";public static string GetCurrentLocaleCode(){return Locale;}}
+public static class GameLanguage{public static string Code="zh";}
 public class TMPLocalizer:UnityEngine.MonoBehaviour{}
 public class PaperUIManager:UnityEngine.Object{
  public static PaperUIManager Instance;public UnityEngine.GameObject cardChem;public UnityEngine.AudioSource audioSourcePickup=new UnityEngine.AudioSource(),audioSourceDrop=new UnityEngine.AudioSource();
@@ -81,9 +81,9 @@ class CardLifecycleTests {
   PaperUIManager.Instance=Manager();NativeTobaccoCards.Open(true);var recovered=Panel();Check(recovered!=null&&recovered.activeSelf,"opening retries successfully after failed construction");
   PaperUIManager.Instance=Manager();NativeTobaccoCards.Open(false);Check(recovered.destroyed&&Panel()!=recovered,"new scene manager disposes old panel instead of reusing stale parent");
   NativeTobaccoCards.Dispose();PaperUIManager.Instance=null;NativeTobaccoCards.Open(false);NativeTobaccoCards.Close();Check(Panel()==null,"missing scene manager safely leaves no panel");
-  PaperUIManager.Instance=Manager();LocHelper.Locale="en";NativeTobaccoCards.Open(false);Check(Panel().transform.Find("Text (TMP) (2)").GetComponent<TMPro.TextMeshProUGUI>().text=="Tobacco Bureau","English card heading uses localized supplier name");
-  LocHelper.Locale="zh-Hant";NativeTobaccoCards.RefreshLanguage();Check(Panel().transform.Find("Text (TMP) (2)").GetComponent<TMPro.TextMeshProUGUI>().text=="國家菸草局"&&Panel().transform.Find("Text (TMP) (3)").GetComponent<TMPro.TextMeshProUGUI>().text=="0316","visible card refreshes traditional name without changing phone");
-  NativeTobaccoCards.Dispose();LocHelper.Locale="zh";
+  PaperUIManager.Instance=Manager();GameLanguage.Code="en";NativeTobaccoCards.Open(false);Check(Panel().transform.Find("Text (TMP) (2)").GetComponent<TMPro.TextMeshProUGUI>().text=="Tobacco Bureau","English card heading uses localized supplier name");
+  GameLanguage.Code="zh-Hant";NativeTobaccoCards.RefreshLanguage();Check(Panel().transform.Find("Text (TMP) (2)").GetComponent<TMPro.TextMeshProUGUI>().text=="國家菸草局"&&Panel().transform.Find("Text (TMP) (3)").GetComponent<TMPro.TextMeshProUGUI>().text=="0316","visible card refreshes traditional name without changing phone");
+  NativeTobaccoCards.Dispose();GameLanguage.Code="zh";
   Console.WriteLine("TOTAL "+count+" native-card lifecycle model checks passed");
  }
 }

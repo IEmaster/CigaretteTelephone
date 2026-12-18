@@ -95,7 +95,7 @@ class DeliveryTests
         var unpaidBox=Shop.FilledCarton(fake);unpaidBox.owned=false;unpaidBox.onActivateSlotItemFunc(unpaidBox,null,null);Check(unpaidBox.contentWindow.isLocked&&ItemMouseDoubleClickHandler.current.opens==1,"unpaid carton cannot unseal or open native window fake="+fake);
       }
       foreach(string language in new[]{"en","zh-Hant","zh"}) {
-        Reset();LocHelper.Locale=language;L.LanguageOverride="Auto";
+        Reset();GameLanguage.Code=language;L.LanguageOverride="Auto";
         var card=Shop.Card();var box=Shop.FilledCarton(true);var signLocal=TobaccoNeon.CreateSign();EmporiumEntry.Instance.invElement.children.AddRange(new[]{card,box,signLocal});
         var contents=GraphUtils.FindAllChildrenType<GameItem>(box,null,null).ToArray();
         var rootLocal=Shop.PhoneDialogue();Check(rootLocal.choices.Count==2&&rootLocal.plainText.Contains("640"),"localized phone retains two quantities and price "+language);
@@ -103,13 +103,22 @@ class DeliveryTests
         if(language=="en")Check(!System.Text.RegularExpressions.Regex.IsMatch(card.name+card.shortDescription+box.name+box.shortDescription+signLocal.name+signLocal.shortDescription+rootLocal.plainText,"[\u4e00-\u9fff]"),"English user-facing item and phone text has no Chinese fragments");
         if(language=="zh-Hant")Check(card.name.Contains("國家")&&box.name.Contains("假菸")&&signLocal.name.Contains("菸草"),"Traditional Chinese uses dedicated translated names");
         Check(Shop.PlaceOrder(5,true).Contains("5"),"localized order succeeds "+language);var orderData=new System.Collections.Generic.Dictionary<string,string>(PlayerStore.Instance.data);
+        var oldShape=signLocal.shape; var oldName=signLocal.name; int scans=PlayerStore.Instance.InventoryScans;
+        var oldValue=box.unitValue=12345; int contacts=PlayerStore.Instance.PhoneClientDict.Count;
+        Shop.BeginLoading();
         L.LanguageOverride=language=="en"?"繁體中文":"English";Shop.RefreshLocalizedItems();
+        Shop.RefreshLocalizedItems();
+        Check(PlayerStore.Instance.InventoryScans==scans&&signLocal.name==oldName,"never walk inventory while decoding "+language);
+        Shop.EndLoading();
+        Check(PlayerStore.Instance.InventoryScans==scans+1&&signLocal.name==L.Text("sign.name"),"one refresh after load "+language);
+        Check(ReferenceEquals(signLocal.shape,oldShape)&&box.unitValue==oldValue,"language refresh preserves native shape and price "+language);
+        Check(PlayerStore.Instance.PhoneClientDict.Count==contacts,"refresh does not add missing contacts "+language);
         Check(GraphUtils.FindAllChildrenType<GameItem>(box,null,null).SequenceEqual(contents)&&box.GetTagReadonly("LOCK_STATUS").GetBool()&&Shop.PendingFor(true)==5&&orderData.All(kv=>PlayerStore.Instance.data[kv.Key]==kv.Value),"language switch preserves exact packs seal and order state "+language);
         Check(card.name.StartsWith(L.Text("supplier.official"))&&box.name.Contains(L.Text("kind.fake")),"existing saved-item text refreshes after language change "+language);
       }
       Check(L.Resolve("zh-TW","Auto")=="zh-Hant"&&L.Resolve("zh-Hant-HK","Auto")=="zh-Hant"&&L.Resolve("zh-CN","Auto")=="zh"&&L.Resolve("en-US","Auto")=="en"&&L.Resolve("de","Auto")=="en","locale aliases and unsupported-language fallback");
       Check(L.Resolve("en","简体中文")=="zh"&&L.Resolve("zh","繁體中文")=="zh-Hant"&&L.Resolve("zh","English")=="en","explicit language choice overrides game locale");
-      LocHelper.Locale="zh";L.LanguageOverride="Auto";
+      GameLanguage.Code="zh";L.LanguageOverride="Auto";
       Console.WriteLine("TOTAL "+passed+" counter delivery and regression checks passed");
     }
 }
